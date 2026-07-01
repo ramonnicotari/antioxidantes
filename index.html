@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabela de Alimentos e Antioxidantes — Dr. Ramon Nicotari</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F9F9F8;
+    --surface: #FFFFFF;
+    --border: #E8E8E4;
+    --text: #1A1A1A;
+    --muted: #6B6B6B;
+    --accent: #2E6B4F;
+    --accent-light: #EAF3EE;
+    --gold: #B8965A;
+    --tag-bg: #F0F0EE;
+    --radius: 8px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 0 16px 80px;
+  }
+
+  /* HEADER */
+  .page-header {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .page-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .author-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .author-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 100px;
+    padding: 3px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  /* BODY */
+  .page-body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-top: 36px;
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    font-size: 15px;
+    color: #1A3028;
+    line-height: 1.7;
+  }
+
+  .callout strong { color: var(--accent); }
+
+  .callout-secondary {
+    background: #FDF8F0;
+    border-left: 3px solid var(--gold);
+    color: #3D2E10;
+    margin-bottom: 40px;
+  }
+
+  .callout-secondary strong { color: var(--gold); }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-emoji { font-size: 24px; }
+
+  .section-title {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .section-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--tag-bg);
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+
+  /* TABLE */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead {
+    background: var(--tag-bg);
+  }
+
+  thead th {
+    text-align: left;
+    padding: 11px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  thead th:first-child { width: 36%; }
+
+  tbody tr {
+    border-top: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: var(--bg); }
+
+  td {
+    padding: 11px 16px;
+    vertical-align: middle;
+  }
+
+  td:first-child {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* CONCLUSION */
+  .conclusion {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: #333;
+  }
+
+  .conclusion strong { color: var(--accent); }
+
+  /* REFERENCES */
+  .references {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .references h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .ref-item {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+    line-height: 1.6;
+  }
+
+  .ref-item a { color: var(--accent); text-decoration: none; }
+  .ref-item a:hover { text-decoration: underline; }
+
+  /* AUTHOR FOOTER */
+  .author-footer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 48px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .author-info strong { display: block; font-size: 15px; color: var(--text); }
+  .author-info span { font-size: 13px; color: var(--muted); }
+
+  .author-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    td, thead th { padding: 9px 12px; }
+    .tag { font-size: 11px; }
+    .author-footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="breadcrumb">Instituto RNI · Materiais Educativos</div>
+  <div class="page-icon">🫐</div>
+  <h1>Tabela de Alimentos e <em>Antioxidantes</em></h1>
+  <div class="author-row">
+    <span class="author-badge">Dr. Ramon Nicotari</span>
+    <span>Nutricionista · Pós-graduado em Nutrição Clínica, Esportiva e Fitoterapia</span>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <div class="callout">
+    Antioxidantes são compostos presentes em alimentos naturais — frutas, vegetais, sementes, oleaginosas e ervas — que atuam <strong>neutralizando radicais livres</strong>, substâncias associadas ao estresse oxidativo e inflamações. O consumo regular contribui para a prevenção de doenças crônicas, melhora da imunidade e maior longevidade celular.
+  </div>
+
+  <div class="callout callout-secondary">
+    A <strong>hemoglobina glicada (HbA1c)</strong> reflete a média glicêmica dos últimos 2–3 meses. Dietas ricas em antioxidantes podem melhorar a sensibilidade à insulina, reduzir inflamações sistêmicas e auxiliar na redução dos níveis de HbA1c — sendo uma estratégia nutricional complementar importante.
+  </div>
+
+  <!-- FRUTAS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-emoji">🍓</span>
+      <span class="section-title">Frutas</span>
+      <span class="section-count">10 alimentos</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Alimento</th><th>Antioxidantes</th></tr></thead>
+        <tbody>
+          <tr><td>Mirtilo</td><td><div class="tags"><span class="tag">Antocianinas</span><span class="tag">Vitamina C</span><span class="tag">Flavonoides</span></div></td></tr>
+          <tr><td>Morango</td><td><div class="tags"><span class="tag">Vitamina C</span><span class="tag">Antocianinas</span><span class="tag">Ácido Elágico</span></div></td></tr>
+          <tr><td>Uva roxa</td><td><div class="tags"><span class="tag">Resveratrol</span><span class="tag">Antocianinas</span><span class="tag">Flavonoides</span></div></td></tr>
+          <tr><td>Laranja</td><td><div class="tags"><span class="tag">Vitamina C</span><span class="tag">Hesperidina</span></div></td></tr>
+          <tr><td>Maçã</td><td><div class="tags"><span class="tag">Quercetina</span><span class="tag">Catequinas</span><span class="tag">Vitamina C</span></div></td></tr>
+          <tr><td>Acerola</td><td><div class="tags"><span class="tag">Vitamina C</span><span class="tag">Carotenoides</span></div></td></tr>
+          <tr><td>Goiaba</td><td><div class="tags"><span class="tag">Vitamina C</span><span class="tag">Licopeno</span><span class="tag">Flavonoides</span></div></td></tr>
+          <tr><td>Kiwi</td><td><div class="tags"><span class="tag">Vitamina C</span><span class="tag">Vitamina E</span><span class="tag">Luteína</span></div></td></tr>
+          <tr><td>Amora</td><td><div class="tags"><span class="tag">Antocianinas</span><span class="tag">Flavonoides</span></div></td></tr>
+          <tr><td>Banana</td><td><div class="tags"><span class="tag">Vitamina C</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VEGETAIS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-emoji">🥦</span>
+      <span class="section-title">Vegetais</span>
+      <span class="section-count">9 alimentos</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Alimento</th><th>Antioxidantes</th></tr></thead>
+        <tbody>
+          <tr><td>Espinafre</td><td><div class="tags"><span class="tag">Luteína</span><span class="tag">Zeaxantina</span><span class="tag">Vitamina C</span><span class="tag">Vitamina E</span></div></td></tr>
+          <tr><td>Brócolis</td><td><div class="tags"><span class="tag">Sulforafano</span><span class="tag">Vitamina C</span><span class="tag">Luteína</span></div></td></tr>
+          <tr><td>Tomate</td><td><div class="tags"><span class="tag">Licopeno</span><span class="tag">Vitamina C</span><span class="tag">Vitamina E</span></div></td></tr>
+          <tr><td>Cenoura</td><td><div class="tags"><span class="tag">Betacaroteno</span><span class="tag">Luteína</span></div></td></tr>
+          <tr><td>Couve</td><td><div class="tags"><span class="tag">Vitamina C</span><span class="tag">Vitamina A</span><span class="tag">Flavonoides</span></div></td></tr>
+          <tr><td>Abóbora</td><td><div class="tags"><span class="tag">Betacaroteno</span><span class="tag">Vitamina C</span></div></td></tr>
+          <tr><td>Pimentão Vermelho</td><td><div class="tags"><span class="tag">Vitamina C</span><span class="tag">Carotenoides</span></div></td></tr>
+          <tr><td>Alface Roxa</td><td><div class="tags"><span class="tag">Antocianinas</span><span class="tag">Vitamina C</span></div></td></tr>
+          <tr><td>Cebola Roxa</td><td><div class="tags"><span class="tag">Quercetina</span><span class="tag">Flavonoides</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- OLEAGINOSAS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-emoji">🌰</span>
+      <span class="section-title">Oleaginosas e Sementes</span>
+      <span class="section-count">7 alimentos</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Alimento</th><th>Antioxidantes</th></tr></thead>
+        <tbody>
+          <tr><td>Nozes</td><td><div class="tags"><span class="tag">Vitamina E</span><span class="tag">Selênio</span><span class="tag">Polifenóis</span></div></td></tr>
+          <tr><td>Castanha-do-pará</td><td><div class="tags"><span class="tag">Selênio</span></div></td></tr>
+          <tr><td>Amêndoas</td><td><div class="tags"><span class="tag">Vitamina E</span></div></td></tr>
+          <tr><td>Sementes de Chia</td><td><div class="tags"><span class="tag">Ácido fenólico</span><span class="tag">Quercetina</span></div></td></tr>
+          <tr><td>Linhaça</td><td><div class="tags"><span class="tag">Lignanas</span><span class="tag">Ácido ferúlico</span></div></td></tr>
+          <tr><td>Pistache</td><td><div class="tags"><span class="tag">Carotenoides</span><span class="tag">Polifenóis</span></div></td></tr>
+          <tr><td>Gergelim</td><td><div class="tags"><span class="tag">Sesamina</span><span class="tag">Vitamina E</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ERVAS E CHÁS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-emoji">🍵</span>
+      <span class="section-title">Ervas e Chás</span>
+      <span class="section-count">11 alimentos</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Alimento</th><th>Antioxidantes</th></tr></thead>
+        <tbody>
+          <tr><td>Cúrcuma</td><td><div class="tags"><span class="tag">Curcumina</span></div></td></tr>
+          <tr><td>Chá Verde</td><td><div class="tags"><span class="tag">Catequinas (EGCG)</span><span class="tag">Flavonoides</span></div></td></tr>
+          <tr><td>Gengibre</td><td><div class="tags"><span class="tag">Gingerol</span><span class="tag">Shogaol</span></div></td></tr>
+          <tr><td>Alecrim</td><td><div class="tags"><span class="tag">Ácido rosmarínico</span><span class="tag">Carnosol</span></div></td></tr>
+          <tr><td>Orégano</td><td><div class="tags"><span class="tag">Ácido fenólico</span><span class="tag">Timol</span></div></td></tr>
+          <tr><td>Canela</td><td><div class="tags"><span class="tag">Cinamaldeído</span><span class="tag">Ácido cinâmico</span></div></td></tr>
+          <tr><td>Cravo-da-índia</td><td><div class="tags"><span class="tag">Eugenol</span></div></td></tr>
+          <tr><td>Hortelã</td><td><div class="tags"><span class="tag">Ácido rosmarínico</span><span class="tag">Mentol</span></div></td></tr>
+          <tr><td>Chá Preto</td><td><div class="tags"><span class="tag">Teaflavinas</span><span class="tag">Tearrubiginas</span></div></td></tr>
+          <tr><td>Louro</td><td><div class="tags"><span class="tag">Eugenol</span><span class="tag">Quercetina</span><span class="tag">Ácido cafeico</span></div></td></tr>
+          <tr><td>Manjericão</td><td><div class="tags"><span class="tag">Ácido rosmarínico</span><span class="tag">Luteolina</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- OUTROS FUNCIONAIS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-emoji">☕</span>
+      <span class="section-title">Outros Alimentos Funcionais</span>
+      <span class="section-count">6 alimentos</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Alimento</th><th>Antioxidantes</th></tr></thead>
+        <tbody>
+          <tr><td>Alho</td><td><div class="tags"><span class="tag">Alicina</span><span class="tag">Flavonoides</span><span class="tag">Compostos sulfurados</span></div></td></tr>
+          <tr><td>Cacau (amargo)</td><td><div class="tags"><span class="tag">Flavonoides</span><span class="tag">Teobromina</span><span class="tag">Polifenóis</span></div></td></tr>
+          <tr><td>Azeite de Oliva Extra Virgem</td><td><div class="tags"><span class="tag">Polifenóis</span><span class="tag">Vitamina E</span></div></td></tr>
+          <tr><td>Café</td><td><div class="tags"><span class="tag">Ácido clorogênico</span><span class="tag">Cafeína</span><span class="tag">Melanoidinas</span></div></td></tr>
+          <tr><td>Cogumelos</td><td><div class="tags"><span class="tag">Glutationa</span><span class="tag">Ergotionina</span></div></td></tr>
+          <tr><td>Nibs de Cacau</td><td><div class="tags"><span class="tag">Glutationa</span><span class="tag">Ergotionina</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CONCLUSÃO -->
+  <div class="conclusion">
+    A inclusão de alimentos ricos em antioxidantes na alimentação cotidiana representa uma abordagem nutricional eficaz para a promoção da saúde metabólica. Com base nas evidências científicas disponíveis, recomenda-se a ingestão variada de frutas, hortaliças, sementes e especiarias, como forma de auxiliar no <strong>controle da glicemia e na redução da hemoglobina glicada</strong>, especialmente em indivíduos com resistência à insulina ou diabetes tipo 2.
+  </div>
+
+  <!-- REFERÊNCIAS -->
+  <div class="references">
+    <h3>Referências</h3>
+    <div class="ref-item">Wu, G. (2002). Free radicals, antioxidants, and nutrition. <em>Nutrition</em>, 18(10), 872–879.</div>
+    <div class="ref-item">Pietta, P. G. (2000). Flavonoids as antioxidants. <em>Journal of Natural Products</em>, 63(7), 1035–1042.</div>
+    <div class="ref-item">Scalbert, A. et al. (2005). Dietary polyphenols and the prevention of diseases. <em>Critical Reviews in Food Science and Nutrition</em>, 45(4), 287–306.</div>
+    <div class="ref-item">Willcox, J. K. et al. (2004). Antioxidants and prevention of chronic disease. <em>Critical Reviews in Food Science and Nutrition</em>, 44(4), 275–295.</div>
+    <div class="ref-item">Ministério da Saúde (Brasil). (2014). <em>Guia Alimentar para a População Brasileira</em>. Brasília.</div>
+  </div>
+
+  <!-- AUTHOR -->
+  <div class="author-footer">
+    <div class="author-dot">👨‍⚕️</div>
+    <div class="author-info">
+      <strong>Dr. Ramon Nicotari</strong>
+      <span>Nutricionista · Pós-graduado em Nutrição Esportiva, Nutrição Clínica e Fitoterapia</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
